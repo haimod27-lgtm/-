@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Term Pocket"><link rel="apple-touch-icon" href="icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Term Pocket</title>
+<meta name="claude:search" content="A student budget and study planner. Track expenses, set category budgets, add deadlines and get a seven-day study schedule. Teal and amber, works on phone and computer. Also an expense tracker or study timetable.">
+<style>
+:root{--bg:#eef3f2;--panel:#fff;--ink:#14302e;--mute:#566e6b;--line:#cbdad7;--teal:#0b6e69;--on:#fff;--amber:#b86e00;--red:#b3342b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1b1a;--panel:#162826;--ink:#e4f0ee;--mute:#9ab5b1;--line:#2c4542;--teal:#4cc2b8;--on:#06201e;--amber:#f0b352;--red:#ff8a80;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e1b1a;--panel:#162826;--ink:#e4f0ee;--mute:#9ab5b1;--line:#2c4542;--teal:#4cc2b8;--on:#06201e;--amber:#f0b352;--red:#ff8a80;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:960px;margin:auto;padding:16px}
+h1{font-size:1.1rem;margin:0}h2{font-size:1rem;margin:0 0 10px}
+.big{font-size:clamp(2.2rem,9vw,3.6rem);font-weight:750;line-height:1.1;margin:14px 0 2px}
+.cols{display:grid;gap:16px;margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));align-items:start}
+section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+form{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+input,select,button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px;min-width:0}
+input,select{flex:1 1 110px}
+button{cursor:pointer}
+form button{background:var(--teal);color:var(--on);border:0;font-weight:600}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.row button{border:0;color:var(--mute);padding:4px 8px}
+progress{width:100%;height:8px;accent-color:var(--teal)}
+.over{color:var(--red)}.warn{color:var(--amber)}
+small,.mute{color:var(--mute)}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+main{max-width:1040px;padding-bottom:90px}
+h1{font-size:1.4rem;margin-bottom:12px}
+.hero{background:linear-gradient(135deg,#0b5f5b,#123c52);color:#fff;border-radius:18px;padding:20px 24px}
+.hero .big{margin:0}.hero .mute{color:#d5ecea}.hero .over{color:#ffc2bc}
+nav{position:fixed;inset:auto 0 0;display:flex;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:var(--panel);border-top:1px solid var(--line);z-index:5}
+nav button{flex:1;border:0}nav button[aria-pressed=true]{background:var(--teal);color:var(--on);font-weight:600}
+@media(min-width:700px){nav{position:static;border:1px solid var(--line);border-radius:12px;padding:6px;margin-bottom:16px}main{padding-bottom:24px}}
+section{box-shadow:0 6px 20px #0b3c3914}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.stats b{display:block;font-size:1.3rem;overflow-wrap:anywhere}
+.chart{display:flex;align-items:flex-end;gap:8px;height:140px}.chart div{flex:1;text-align:center;font-size:.75rem}.chart i{display:block;background:var(--teal);border-radius:6px 6px 0 0}
+</style>
+<style>
+:root,:root[data-theme=light]{--bg:#f6f3fc;--panel:#fff;--ink:#2a1f45;--mute:#6f6589;--line:#e8e1f6;--teal:#5b3a96;--on:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#161022;--panel:#221a35;--ink:#efe9fb;--mute:#ada3c6;--line:#352a50;--teal:#b79af0;--on:#1d1232}}
+:root[data-theme=dark]{--bg:#161022;--panel:#221a35;--ink:#efe9fb;--mute:#ada3c6;--line:#352a50;--teal:#b79af0;--on:#1d1232}
+main{max-width:960px;padding-bottom:100px}h1,h2{color:var(--teal)}
+section{border-radius:22px;box-shadow:0 8px 24px #5b3a9618}
+.hero{background:linear-gradient(135deg,#5b3a96,#9573d6);border-radius:26px}
+input,select,button{border-radius:14px}
+nav,nav:is(*){position:fixed;inset:auto 0 0;max-width:520px;margin:auto;border-radius:24px 24px 0 0;border:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{font-size:.8rem}nav button::before{display:block;font-size:1.25rem}
+[data-go=home]::before{content:'⌂'}[data-go=money]::before{content:'◔'}[data-go=study]::before{content:'✎'}[data-go=focus]::before{content:'⧗'}[data-go=me]::before{content:'☺'}[data-go=fit]::before{content:'♥'}nav button{padding:6px 0;min-width:0}
+#welcome[hidden]{display:none!important}
+.ring{width:220px;height:220px;margin:16px auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--teal) var(--p,0%),var(--line) 0)}
+.ring b{width:192px;height:192px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-size:2.6rem;color:var(--teal)}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="config.js"></script><style>
+:root[data-theme=light]{--bg:#f4f1ff;--ink:#241a4a;--line:#e6defc;--teal:#6d3df5}
+body{background-image:radial-gradient(circle at 0 0,#ff7ac633,transparent 45%),radial-gradient(circle at 100% 30%,#22c1ee33,transparent 45%);background-attachment:fixed}
+.hero{background:linear-gradient(120deg,#6d3df5,#e0489a,#ff9a45)}
+section{border-top:5px solid #6d3df5}section[data-v=money]{border-top-color:#12b886}section[data-v=study]{border-top-color:#228be6}section[data-v=fit]{border-top-color:#f76707}
+form button{background:linear-gradient(120deg,#6d3df5,#c93fb0);color:#fff}
+.chart i{background:linear-gradient(#ff9a45,#e0489a)}
+main[data-sub=cal] [data-sub=ex],main[data-sub=ex] [data-sub=cal]{display:none}[data-tab][aria-pressed=true]{background:#f76707;color:#fff}
+</style>
+</head>
+<body>
+<div id="welcome" hidden style="position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column;justify-content:center;text-align:center;padding:32px;gap:12px"><div style="font-size:5rem">🎓</div><h1 style="font-size:2rem">Term Pocket</h1><p>نظّم قروشك ودراستك في مكان واحد<br>Your money and study in one place</p><button style="background:var(--teal);color:var(--on)">ابدأ / Get started</button></div>
+<main>
+<h1>Term Pocket</h1>
+<nav aria-label="Sections"><button data-go="home">Overview</button><button data-go="money">Money</button><button data-go="study">Study</button><button data-go="focus">Focus</button><button data-go="fit">Health</button><button data-go="me">Profile</button></nav>
+<div class="hero"><div class="big" id="left">…</div><div class="mute" id="daily"></div></div>
+<small id="status" role="status">Loading your data…</small>
+<fieldset id="app" disabled>
+<button type="button" id="lang" style="margin-top:10px"></button>
+<div class="cols">
+<section data-v="home"><h2>At a glance</h2><div class="stats" id="stats"></div></section>
+<section data-v="home"><h2>Spending, last 7 days</h2><div class="chart" id="chart"></div></section>
+<section data-v="money">
+<h2>Add an expense</h2>
+<form id="fx"><input name="amt" type="number" min="0.01" step="any" placeholder="Amount" aria-label="Amount" required><select name="cat" aria-label="Category"></select><input name="note" placeholder="Note (optional)" aria-label="Note"><input name="date" type="date" aria-label="Date" required><button>Add expense</button></form>
+<div id="expenses"></div>
+</section>
+<section data-v="money">
+<h2>This month’s budget</h2>
+<form id="fb"><select name="cat" aria-label="Category"></select><input name="amt" type="number" min="0" step="any" placeholder="Monthly limit" aria-label="Monthly limit" required><button>Set limit</button></form>
+<form><select id="cur" aria-label="Currency"><option>EGP</option><option>USD</option><option>EUR</option><option>GBP</option><option>SAR</option><option>AED</option></select></form>
+<div id="budgets"></div>
+</section>
+<section data-v="me" id="prof"><div id="avatar" style="width:84px;height:84px;margin:auto;border-radius:50%;background:var(--teal);color:var(--on);display:grid;place-items:center;font-size:2rem"></div><form onsubmit="return false" style="margin-top:12px"><input id="name" placeholder="Your name" aria-label="Your name"><button type="button" id="theme">Light / dark</button></form></section>
+<div data-v="fit" style="grid-column:1/-1;display:flex;gap:8px"><button type="button" data-tab="cal" style="flex:1">Calories</button><button type="button" data-tab="ex" style="flex:1">Workouts</button></div>
+<section data-v="fit" data-sub="cal"><h2>Food diary</h2><form id="fd"><input name="date" type="date" aria-label="Date" required><select name="meal" aria-label="Meal"><option value="b">Breakfast</option><option value="l">Lunch</option><option value="d">Dinner</option><option value="s">Snacks</option></select><select id="food" aria-label="Food"></select><input name="food" placeholder="Food name" required><input name="g" type="number" min="1" step="any" placeholder="Grams" required><input name="k" type="number" min="0" step="any" placeholder="Calories per 100 g" required><input name="p" type="number" min="0" step="any" placeholder="Protein per 100 g"><input name="c" type="number" min="0" step="any" placeholder="Carbs per 100 g"><input name="fat" type="number" min="0" step="any" placeholder="Fat per 100 g"><button>Add</button></form><p id="dsum"></p><div id="diary"></div><small>Built-in food values are approximate. Check the package label.</small></section>
+<section data-v="fit" data-sub="cal"><h2>Daily calorie needs</h2><form id="fc"><select name="sex" aria-label="Sex"><option value="m">Male</option><option value="f">Female</option></select><input name="age" type="number" min="18" max="90" placeholder="Age (18+)" required><input name="kg" type="number" min="30" max="300" step="any" placeholder="Weight (kg)" required><input name="cm" type="number" min="120" max="230" placeholder="Height (cm)" required><select name="act" aria-label="Activity"><option value="1.2">Little movement</option><option value="1.375">Light activity</option><option value="1.55">Moderate activity</option><option value="1.725">Very active</option></select><button>Calculate</button></form><div class="stats" style="grid-template-columns:1fr"><b id="kcal"></b></div><small>An estimate for adults to maintain weight, not medical advice.</small></section>
+<section data-v="fit" data-sub="ex"><h2>Workouts</h2><form id="fw"><input name="kind" placeholder="Exercise" required><input name="min" type="number" min="1" max="600" placeholder="Minutes" required><input name="load" type="number" min="0" step="any" placeholder="Lifted weight (kg)"><input name="sets" type="number" min="1" placeholder="Sets"><input name="reps" type="number" min="1" placeholder="Reps"><input name="date" type="date" aria-label="Date" required><button>Add</button></form><p id="wsum"></p><div id="workouts"></div></section>
+<section data-v="fit" data-sub="ex"><h2>Body weight</h2><form id="fk"><input name="kg" type="number" min="30" max="300" step="any" placeholder="Weight (kg)" required><input name="date" type="date" aria-label="Date" required><button>Add</button></form><p id="ksum"></p><div class="chart" id="kchart"></div></section>
+<section data-v="fit" data-sub="ex"><h2>Lifting progress</h2><div id="progress"></div></section>
+<section data-v="focus"><h2>Focus timer</h2><form onsubmit="return false"><select id="len" aria-label="Minutes"><option value="25">25</option><option value="50">50</option><option value="5">5</option><option value="15">15</option></select><button type="button" id="go">Start / pause</button><button type="button" id="stop">Reset</button></form><div class="ring" id="ring"><b dir="ltr" id="clock">25:00</b></div></section>
+<section data-v="money">
+<h2>Daily and weekly budget</h2>
+<form id="fl"><select name="period" aria-label="Period"><option value="day">Daily</option><option value="week">Weekly</option></select><input name="amt" type="number" min="0" step="any" placeholder="Limit" required><button>Save</button></form>
+<div id="limits"></div>
+</section>
+<section data-v="study">
+<h2>Lectures and files</h2>
+<form id="fm"><input name="subject" placeholder="Subject" required><input name="title" placeholder="Lecture title" required><input name="link" type="url" pattern="https://.*" placeholder="Link (https://)"><input name="file" type="file" accept=".pdf,image/*,.txt" aria-label="File"><button>Add</button></form>
+<div id="materials"></div>
+</section>
+<section data-v="study">
+<h2>Exams and assignments</h2>
+<form id="ft"><input name="title" placeholder="Subject or task" aria-label="Subject or task" required><input name="due" type="date" aria-label="Due date" required><input name="hours" type="number" min="1" max="200" placeholder="Study hours" aria-label="Study hours needed" required><button>Add deadline</button></form>
+<div id="tasks"></div>
+</section>
+<section data-v="study">
+<h2>Next 7 days of study</h2>
+<form><select id="max" aria-label="Most study hours per day"></select></form>
+<div id="plan"></div>
+</section>
+</div>
+</fieldset>
+</main>
+<script>
+(()=>{const P="https://local.file/",open=()=>new Promise((y,n)=>{const r=indexedDB.open("pocket",1);r.onupgradeneeded=()=>r.result.createObjectStore("f");r.onsuccess=()=>y(r.result);r.onerror=n});
+const run=async(mode,fn)=>{const d=await open();return new Promise((y,n)=>{const x=d.transaction("f",mode),q=fn(x.objectStore("f"));x.oncomplete=()=>y(q.result);x.onerror=x.onabort=n})};
+const assets={upload:async b=>{const id=String(Date.now());await run("readwrite",o=>o.put(b,id));return{id,url:P+id}},delete:id=>run("readwrite",o=>o.delete(id))};
+window.claude={use:async n=>n==="assets"?assets:null};
+if(window.firebase&&window.FB&&FB.apiKey){
+firebase.initializeApp(FB);const auth=firebase.auth();
+const box=document.createElement("form");box.style.cssText="position:fixed;inset:0;z-index:20;background:var(--bg);flex-direction:column;justify-content:center;padding:32px;display:none";
+box.innerHTML='<h2>تسجيل الدخول / Sign in</h2><input name="email" type="email" placeholder="Email" required style="flex:none"><input name="pass" type="password" minlength="6" placeholder="Password" required style="flex:none"><button value="in">دخول / Sign in</button><button value="up">حساب جديد / Create account</button><button value="reset" formnovalidate>نسيت كلمة السر / Reset password</button><p role="status" class="over"></p>';
+document.body.append(box);
+box.onsubmit=async e=>{e.preventDefault();const m=box.email.value,p=box.pass.value,a=e.submitter.value,out=box.querySelector("p");out.textContent="";
+try{if(a==="reset"){await auth.sendPasswordResetEmail(m);out.textContent="Check your email / راجع بريدك"}else await auth[a==="up"?"createUserWithEmailAndPassword":"signInWithEmailAndPassword"](m,p)}catch(x){out.textContent=x.message}};
+const signed=new Promise(y=>auth.onAuthStateChanged(u=>{box.style.display=u?"none":"flex";if(u)y(u)}));
+const out=document.createElement("button");out.textContent="خروج / Sign out";out.onclick=async()=>{await auth.signOut();localStorage.removeItem("pocket");location.reload()};document.querySelector("#prof").append(out);
+window.claude={use:async n=>{if(n==="assets")return assets;const u=await signed;return n==="db"?firebase.firestore():{id:async()=>u.uid}}};
+}
+new MutationObserver(()=>{for(const a of document.querySelectorAll('a[href^="'+P+'"]')){const id=a.href.slice(P.length);a.removeAttribute("href");run("readonly",o=>o.get(id)).then(b=>{if(b)a.href=URL.createObjectURL(b)})}}).observe(document.body,{childList:true,subtree:true})})();
+</script>
+<script>
+const $=s=>document.querySelector(s),CATS=["Rent","Food","Transport","Study supplies","Phone and internet","Other"];
+let S={expenses:[],budgets:{},tasks:[],cur:"EGP",max:4,limits:{},materials:[]},ref=null;
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const today=()=>iso(new Date());
+const money=n=>{try{return new Intl.NumberFormat("en",{style:"currency",currency:S.cur,maximumFractionDigits:2}).format(n)}catch{return n.toFixed(2)}};
+const AR={"Overview":"نظرة عامة","Money":"المصاريف","Study":"الدراسة","At a glance":"ملخص","Spending, last 7 days":"الصرف في آخر 7 أيام","Add an expense":"أضف مصروف","Add expense":"إضافة","Amount":"المبلغ","Note (optional)":"ملاحظة (اختياري)","This month’s budget":"ميزانية الشهر","Monthly limit":"الحد الشهري","Set limit":"حفظ الحد","Exams and assignments":"الامتحانات والواجبات","Subject or task":"المادة أو المهمة","Study hours":"ساعات المذاكرة","Add deadline":"إضافة موعد","Next 7 days of study":"مذاكرة الأيام السبعة القادمة","Rent":"الإيجار","Food":"الأكل","Transport":"المواصلات","Study supplies":"أدوات الدراسة","Phone and internet":"الهاتف والإنترنت","Other":"أخرى","Delete":"حذف","of":"من","due":"الموعد","h left":"ساعة مطلوبة","(past due)":"(فات الموعد)","h":"ساعة","h don’t fit before the deadline":"ساعة ما بتكفيها الأيام قبل الموعد","left this month. Per day:":"متبقي هذا الشهر. لليوم:","over your monthly budget":"تجاوزت ميزانية الشهر","spent this month. Set your limits to see what’s left.":"صرف هذا الشهر. حدد ميزانيتك لتعرف المتبقي.","Spent this month":"صرف الشهر","Open deadlines":"مواعيد قادمة","Next deadline":"أقرب موعد","None":"لا يوجد","Choose a category and set its limit.":"اختر بند وحدد له مبلغ.","No expenses yet. Add your first one above.":"لا توجد مصاريف بعد.","Add a deadline to get a study plan.":"أضف موعد للحصول على خطة.","Nothing to study in the next 7 days.":"لا توجد مذاكرة في الأيام السبعة القادمة.","Max study hours a day:":"أقصى ساعات مذاكرة في اليوم:","Synced to your account.":"محفوظ في حسابك.","Saved in this browser only.":"محفوظ في هذا المتصفح فقط."};
+const t=s=>S.lang==="ar"?AR[s]||s:s,loc=()=>S.lang==="ar"?"ar-EG":"en";
+function translate(){
+  document.documentElement.dir=S.lang==="ar"?"rtl":"ltr";document.documentElement.lang=S.lang||"en";
+  const w=document.createTreeWalker($("main"),NodeFilter.SHOW_TEXT);let n;
+  while(n=w.nextNode()){n.k??=n.nodeValue;n.nodeValue=t(n.k)}
+  for(const i of document.querySelectorAll("[placeholder]")){i.dataset.p??=i.placeholder;i.placeholder=t(i.dataset.p)}
+  $("#lang").textContent=S.lang==="ar"?"English":"العربية";
+}
+function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
+function row(text,remove,cls){const r=el("div","","row");r.append(el("span",text,cls));if(remove){const b=el("button",t("Delete"));b.type="button";b.onclick=remove;r.append(b)}return r}
+function fill(id,items,empty){$(id).replaceChildren(...(items.length?items:[el("p",t(empty),"mute")]))}
+function plan(){
+  const left=S.tasks.map(t=>({...t,rem:t.hours})).sort((a,b)=>a.due.localeCompare(b.due)),days=[];
+  for(let i=0;i<7;i++){
+    const d=new Date();d.setDate(d.getDate()+i);const key=iso(d);let free=S.max;const blocks=[];
+    for(const t of left){
+      const n=Math.round((new Date(t.due)-new Date(key))/864e5);
+      if(n<0||t.rem<=0||free<=0)continue;
+      const h=Math.min(free,t.rem,Math.ceil(t.rem/Math.max(n,1)));
+      t.rem-=h;free-=h;blocks.push(t.title+" "+h+" "+tr("h"));
+    }
+    if(blocks.length)days.push(row(d.toLocaleDateString(loc(),{weekday:"short",day:"numeric",month:"short"})+": "+blocks.join(", ")));
+  }
+  const end=new Date();end.setDate(end.getDate()+6);
+  for(const x of left)if(x.rem>0&&x.due>=today()&&x.due<=iso(end))days.push(row(x.title+": "+x.rem+" "+t("h don’t fit before the deadline"),null,"warn"));
+  return days;
+}
+const tr=s=>t(s);
+function render(){
+  document.documentElement.dataset.theme=S.theme||"light";
+  $("#name").value=S.name||"";$("#avatar").textContent=(S.name||"").trim().charAt(0)||"☺";
+  translate();
+  const month=S.expenses.filter(e=>e.date.slice(0,7)===today().slice(0,7));
+  const spent=c=>month.filter(e=>!c||e.cat===c).reduce((a,e)=>a+e.amt,0);
+  const total=Object.values(S.budgets).reduce((a,b)=>a+b,0),rest=total-spent();
+  const now=new Date(),daysLeft=new Date(now.getFullYear(),now.getMonth()+1,0).getDate()-now.getDate()+1;
+  $("#left").textContent=total?money(rest):money(spent());
+  $("#left").className="big"+(total&&rest<0?" over":"");
+  $("#daily").textContent=total?(rest>=0?t("left this month. Per day:")+" "+money(rest/daysLeft):t("over your monthly budget")):t("spent this month. Set your limits to see what’s left.");
+  fill("#budgets",CATS.filter(c=>S.budgets[c]||spent(c)).map(c=>{
+    const r=el("div",""),lim=S.budgets[c]||0;
+    r.append(row(t(c)+": "+money(spent(c))+" "+t("of")+" "+money(lim),null,spent(c)>lim?"over":""));
+    if(lim){const p=el("progress","");p.max=lim;p.value=spent(c);p.setAttribute("aria-label",c);r.append(p)}
+    return r}),"Choose a category and set its limit.");
+  fill("#expenses",[...S.expenses].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,15).map(e=>row(e.date+", "+t(e.cat)+(e.note?" ("+e.note+")":"")+": "+money(e.amt),()=>{S.expenses=S.expenses.filter(x=>x.id!==e.id);save()})),"No expenses yet. Add your first one above.");
+  fill("#tasks",[...S.tasks].sort((a,b)=>a.due.localeCompare(b.due)).map(k=>row(k.title+"، "+t("due")+" "+k.due+"، "+k.hours+" "+t("h left")+(k.due<today()?" "+t("(past due)"):""),()=>{S.tasks=S.tasks.filter(x=>x.id!==k.id);save()},k.due<today()?"over":"")),"Add a deadline to get a study plan.");
+  fill("#plan",plan(),"Nothing to study in the next 7 days.");
+  $("#cur").value=S.cur;$("#max").value=S.max;
+  const from=new Date();from.setDate(from.getDate()-(from.getDay()+1)%7);
+  fill("#limits",[["day","Today",today()],["week","This week",iso(from)]].filter(([k])=>S.limits[k]).map(([k,name,start])=>{
+    const used=S.expenses.filter(e=>e.date>=start&&e.date<=today()).reduce((a,e)=>a+e.amt,0),lim=S.limits[k],box=el("div",""),p=el("progress","");
+    p.max=lim;p.value=used;box.append(row(t(name)+": "+money(used)+" "+t("of")+" "+money(lim),null,used>lim?"over":""),p);return box}),"Set a daily or weekly limit.");
+  fill("#materials",[...S.materials].sort((a,b)=>a.subject.localeCompare(b.subject)).map(m=>{
+    const r=row(m.subject+": "+m.title,async()=>{S.materials=S.materials.filter(x=>x.id!==m.id);await save();if(m.asset&&files)files.delete(m.asset).catch(()=>{})});
+    for(const [url,label] of [[m.link,"Open link"],[m.file,"Open file"]])if(url&&(url.startsWith("https://")||url.includes("/_blob/"))){const a=el("a",t(label));a.href=url;a.target="_blank";a.rel="noopener";a.style.color="var(--teal)";r.lastChild.before(a)}
+    return r}),"Add your first lecture link or file.");
+  const b=S.body;
+  $("#kcal").textContent=b?Math.round((10*b.kg+6.25*b.cm-5*b.age+(b.sex==="m"?5:-161))*b.act/10)*10+" "+t("kcal a day"):"";
+  const w=S.workouts||[];
+  $("#wsum").textContent=t("Minutes this week:")+" "+w.filter(x=>x.date>=iso(from)&&x.date<=today()).reduce((a,x)=>a+ +x.min,0);
+  fill("#workouts",[...w].sort((a,c)=>c.date.localeCompare(a.date)).slice(0,15).map(x=>row(x.date+": "+x.kind+" ("+x.min+" "+t("Minutes")+")"+(x.load?", "+x.load+" kg":"")+(x.sets&&x.reps?", "+x.sets+"×"+x.reps:""),()=>{S.workouts=S.workouts.filter(y=>y.id!==x.id);save()})),"No workouts yet.");
+  const k=[...(S.weights||[])].sort((a,c)=>a.date.localeCompare(c.date)),last=k.slice(-7),hi=Math.max(1,...last.map(x=>x.kg));
+  $("#ksum").textContent=k.length?t("Latest:")+" "+k.at(-1).kg+" kg, "+t("change:")+" "+(k.at(-1).kg-k[0].kg).toFixed(1)+" kg":t("No entries yet.");
+  $("#kchart").replaceChildren(...last.map(x=>{const c=el("div",""),i=el("i","");i.style.height=x.kg/hi*90+"px";c.append(el("span",x.kg),i,el("span",x.date.slice(5)));return c}));
+  const g={};for(const x of [...w].sort((a,c)=>a.date.localeCompare(c.date)))if(+x.load)(g[x.kind.trim()]??=[]).push(+x.load);
+  fill("#progress",Object.entries(g).map(([n,l])=>row(n+": "+l[0]+" → "+l.at(-1)+" kg, "+t("best")+" "+Math.max(...l))),"Add a lifted weight to a workout to see progress.");
+  const day=$("#fd").date.value,eaten=(S.meals||[]).filter(m=>m.date===day),sum=(l,n)=>Math.round(l.reduce((a,m)=>a+m[n],0));
+  const need=S.body?Math.round((10*S.body.kg+6.25*S.body.cm-5*S.body.age+(S.body.sex==="m"?5:-161))*S.body.act/10)*10:0;
+  $("#dsum").textContent=t("Eaten:")+" "+sum(eaten,"k")+(need?" / "+need+", "+t("remaining:")+" "+(need-sum(eaten,"k")):"")+". "+t("Protein")+" "+sum(eaten,"p")+", "+t("Carbs")+" "+sum(eaten,"c")+", "+t("Fat")+" "+sum(eaten,"fat");
+  $("#diary").replaceChildren(...[["b","Breakfast"],["l","Lunch"],["d","Dinner"],["s","Snacks"]].flatMap(([key,name])=>{const l=eaten.filter(m=>m.meal===key);return[el("h2",t(name)+" ("+sum(l,"k")+")"),...l.map(m=>row(m.food+", "+m.g+" g: "+Math.round(m.k),()=>{S.meals=S.meals.filter(x=>x.id!==m.id);save()}))]}));
+  const next=S.tasks.filter(t=>t.due>=today()).sort((a,b)=>a.due.localeCompare(b.due))[0];
+  $("#stats").replaceChildren(...[["Spent this month",money(spent())],["Open deadlines",S.tasks.filter(t=>t.due>=today()).length],["Next deadline",next?next.title:t("None")]].map(([k,v])=>{const d=el("div","");d.append(el("b",v),el("small",t(k)));return d}));
+  const week=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return{d,sum:S.expenses.filter(e=>e.date===iso(d)).reduce((a,e)=>a+e.amt,0)}}),top=Math.max(1,...week.map(w=>w.sum));
+  $("#chart").replaceChildren(...week.map(w=>{const c=el("div",""),bar=el("i","");bar.style.height=w.sum/top*90+"px";c.append(el("span",w.sum?Math.round(w.sum):""),bar,el("span",w.d.toLocaleDateString(loc(),{weekday:"short"})));return c}));
+}
+async function save(){
+  render();
+  try{
+    if(ref)await ref.set(S);else localStorage.setItem("pocket",JSON.stringify(S));
+  }catch{$("#status").textContent="That change wasn’t saved. Check your connection and reload."}
+}
+for(const s of document.querySelectorAll("[name=cat]"))s.append(...CATS.map(c=>{const o=el("option",c);o.value=c;return o}));
+for(let i=1;i<=10;i++){const o=el("option",i);o.value=i;$("#max").append(o)}
+$("#max").before(el("span","Max study hours a day:"));
+$("#lang").onclick=()=>{S.lang=S.lang==="ar"?"en":"ar";save()};
+Object.assign(AR,{"Daily and weekly budget":"الميزانية اليومية والأسبوعية","Daily":"يومية","Weekly":"أسبوعية","Limit":"الحد","Save":"حفظ","Today":"اليوم","This week":"هذا الأسبوع","Set a daily or weekly limit.":"حدد ميزانية يومية أو أسبوعية.","Lectures and files":"المحاضرات والملفات","Subject":"المادة","Lecture title":"عنوان المحاضرة","Link (https://)":"الرابط (https://)","Add":"إضافة","Open link":"فتح الرابط","Open file":"فتح الملف","Add your first lecture link or file.":"أضف أول رابط أو ملف محاضرة."});
+let files=null;
+Object.assign(AR,{"Calories":"السعرات","Food diary":"وجبات اليوم","Breakfast":"الفطور","Lunch":"الغداء","Dinner":"العشاء","Snacks":"وجبات خفيفة","Food name":"اسم الأكل","Grams":"الكمية (جرام)","Calories per 100 g":"السعرات لكل 100 جم","Protein per 100 g":"البروتين لكل 100 جم","Carbs per 100 g":"الكارب لكل 100 جم","Fat per 100 g":"الدهون لكل 100 جم","Eaten:":"المأكول:","remaining:":"المتبقي:","Protein":"بروتين","Carbs":"كارب","Fat":"دهون","Built-in food values are approximate. Check the package label.":"قيم الأكل الجاهزة تقريبية. راجع ملصق المنتج."});
+const FOODS=[["رز مطبوخ / Rice",130,2.7,28,.3],["صدر دجاج / Chicken breast",165,31,0,3.6],["بيض / Egg",155,13,1,11],["خبز / Bread",270,9,55,1],["فول مطبوخ / Fava beans",110,8,19,.4],["لبن / Milk",61,3,5,3],["موز / Banana",89,1,23,.3],["تمر / Dates",280,2,75,.4]];
+$("#food").append(el("option","✎"),...FOODS.map((f,i)=>{const o=el("option",f[0]);o.value=i;return o}));
+$("#food").onchange=e=>{const v=FOODS[e.target.value];if(v&&e.target.value!=="✎")["food","k","p","c","fat"].forEach((n,i)=>$("#fd").elements[n].value=v[i])};
+$("#fd").date.value=today();$("#fd").date.onchange=render;
+$("#fd").onsubmit=e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f)),x=v.g/100;(S.meals??=[]).push({id:Date.now(),date:v.date,meal:v.meal,food:v.food,g:+v.g,k:v.k*x,p:v.p*x,c:v.c*x,fat:v.fat*x});for(const n of ["food","g","k","p","c","fat"])f.elements[n].value="";$("#food").selectedIndex=0;save()};
+const tab=v=>{$("main").dataset.sub=v;for(const b of document.querySelectorAll("[data-tab]"))b.setAttribute("aria-pressed",b.dataset.tab===v)};
+for(const b of document.querySelectorAll("[data-tab]"))b.onclick=()=>tab(b.dataset.tab);
+tab("cal");
+Object.assign(AR,{"Body weight":"وزن الجسم","Lifting progress":"تقدم الأوزان","Lifted weight (kg)":"الوزن المرفوع (كجم)","Sets":"المجموعات","Reps":"التكرارات","Latest:":"آخر وزن:","change:":"التغير:","No entries yet.":"لا توجد قراءات بعد.","best":"الأعلى","Add a lifted weight to a workout to see progress.":"أضف وزن مرفوع للتمرين عشان تشوف تقدمك."});
+$("#fk").date.value=today();
+submit("#fk",v=>(S.weights??=[]).push({kg:+v.kg,date:v.date}));
+Object.assign(AR,{"Health":"صحتي","Daily calorie needs":"احتياجك اليومي من السعرات","Male":"ذكر","Female":"أنثى","Age (18+)":"العمر (18+)","Weight (kg)":"الوزن (كجم)","Height (cm)":"الطول (سم)","Little movement":"حركة قليلة","Light activity":"نشاط خفيف","Moderate activity":"نشاط متوسط","Very active":"نشاط عالي","Calculate":"احسب","An estimate for adults to maintain weight, not medical advice.":"تقدير للبالغين للحفاظ على الوزن، وليس نصيحة طبية.","Workouts":"التمارين","Exercise":"التمرين","Minutes":"دقيقة","kcal a day":"سعرة في اليوم","Minutes this week:":"دقائق هذا الأسبوع:","No workouts yet.":"لا توجد تمارين بعد."});
+$("#fc").onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));S.body={sex:v.sex,age:+v.age,kg:+v.kg,cm:+v.cm,act:+v.act};save()};
+$("#fw").date.value=today();
+submit("#fw",v=>(S.workouts??=[]).push({...v,id:Date.now()}));
+Object.assign(AR,{"Profile":"حسابي","Your name":"اسمك","Light / dark":"فاتح / داكن"});
+$("#name").onchange=e=>{S.name=e.target.value;save()};
+$("#theme").onclick=()=>{const d=S.theme==="dark";S.theme=d?"light":"dark";save()};
+try{$("#welcome").hidden=!!localStorage.getItem("welcomed")}catch{$("#welcome").hidden=false}
+$("#welcome button").onclick=()=>{$("#welcome").hidden=true;try{localStorage.setItem("welcomed","1")}catch{}};
+Object.assign(AR,{"Focus":"التركيز","Focus timer":"مؤقت التركيز","Start / pause":"ابدأ / إيقاف مؤقت","Reset":"إعادة"});
+let total=1500,rest=1500,end=0;
+function tick(){if(end){rest=Math.max(0,Math.ceil((end-Date.now())/1000));if(!rest)end=0}$("#clock").textContent=String(Math.floor(rest/60)).padStart(2,"0")+":"+String(rest%60).padStart(2,"0");$("#ring").style.setProperty("--p",(1-rest/total)*100+"%")}
+function reset(){end=0;total=rest=$("#len").value*60;tick()}
+$("#len").onchange=$("#stop").onclick=reset;
+$("#go").onclick=()=>{if(end){tick();end=0}else{if(!rest)reset();end=Date.now()+rest*1000}};
+setInterval(tick,500);
+$("#fm").file.hidden=true;
+if(window.claude)claude.use("assets").then(a=>{files=a;$("#fm").file.hidden=!a});
+submit("#fl",v=>S.limits[v.period]=+v.amt);
+$("#fm").onsubmit=async e=>{
+  e.preventDefault();const f=e.target,b=f.querySelector("button"),file=f.file.files[0];
+  const m={id:Date.now(),subject:f.subject.value,title:f.title.value,link:f.link.value};
+  b.disabled=true;
+  try{if(file&&files){const up=await files.upload(file);m.file=up.url;m.asset=up.id}S.materials.push(m);f.reset();await save()}
+  catch{alertLine(f)}
+  b.disabled=false;
+};
+function alertLine(f){$("#materials").prepend(el("p",S.lang==="ar"?"تعذر رفع الملف. جرب ملف PDF أصغر.":"The file didn’t upload. Try a smaller PDF.","over"))}
+$("#fx").date.value=today();
+function go(v){for(const s of document.querySelectorAll("[data-v]")){s.hidden=s.dataset.v!==v;if(s.style.display||s.tagName==="DIV")s.style.display=s.dataset.v===v?"flex":"none"}for(const b of document.querySelectorAll("[data-go]"))b.setAttribute("aria-pressed",b.dataset.go===v)}
+for(const b of document.querySelectorAll("[data-go]"))b.onclick=()=>go(b.dataset.go);
+go("home");
+function submit(id,fn){$(id).onsubmit=e=>{e.preventDefault();const f=e.target;fn(Object.fromEntries(new FormData(f)));f.reset();if(f.date)f.date.value=today();save()}}
+submit("#fx",v=>S.expenses.push({...v,amt:+v.amt,id:Date.now()}));
+submit("#fb",v=>S.budgets[v.cat]=+v.amt);
+submit("#ft",v=>S.tasks.push({...v,hours:+v.hours,id:Date.now()}));
+$("#cur").onchange=e=>{S.cur=e.target.value;save()};
+$("#max").onchange=e=>{S.max=+e.target.value;save()};
+function ready(msg){$("#app").disabled=false;$("#status").textContent=msg;render()}
+function local(){
+  try{Object.assign(S,JSON.parse(localStorage.getItem("pocket")||"{}"))}catch{}
+  ready("Saved in this browser only.");
+}
+(async()=>{
+  if(!window.claude)return local();
+  try{
+    const db=await claude.use("db"),user=await claude.use("user"),id=db&&user&&await user.id();
+    if(!id)return local();
+    try{Object.assign(S,JSON.parse(localStorage.getItem("pocket")||"{}"))}catch{}
+    const doc=db.doc("data/users/"+id+"/state");
+    const timer=setTimeout(()=>$("#status").textContent="Still loading. Check your connection.",10000);
+    doc.onSnapshot(snap=>{
+      if(snap.metadata&&snap.metadata.fromCache)return;
+      clearTimeout(timer);ref=doc;
+      if(snap.exists)S=Object.assign(S,JSON.parse(JSON.stringify(snap.data())));
+      ready("Synced to your account.");
+    },()=>$("#status").textContent="Couldn’t load your data. Reload to try again.");
+  }catch{$("#status").textContent="Couldn’t load your data. Reload to try again."}
+})();
+</script>
+</body>
+</html>
